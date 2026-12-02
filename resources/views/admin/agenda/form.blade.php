@@ -125,7 +125,7 @@
 
             <div>
                 <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-                    Lokasi / Tempat <span class="text-red-500">*</span>
+                    Lokasi <span class="text-red-500">*</span>
                 </label>
                 <input type="text" name="lokasi" value="{{ old('lokasi', $agenda['lokasi'] ?? '') }}"
                        class="w-full border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#075B3C]/20 focus:border-[#075B3C] transition-all"
@@ -152,6 +152,7 @@
         </form>
     </div>
 </div>
+@endsection
 
 @push('scripts')
 {{-- CKEditor 5 (Local assets untuk loading instan) --}}
@@ -561,4 +562,3 @@
     }
 </style>
 @endpush
-@endsection

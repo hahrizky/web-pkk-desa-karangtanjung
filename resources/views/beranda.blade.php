@@ -30,14 +30,14 @@
         </p>
 
         <!-- Tombol Aksi (CTA) -->
-        <div class="flex flex-wrap items-center justify-center gap-4">
-            <a href="#kegiatan" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-950/40 transition-all duration-200 hover:-translate-y-0.5">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-xs mx-auto sm:max-w-none">
+            <a href="#kegiatan" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-950/40 transition-all duration-200 hover:-translate-y-0.5">
                 <i class="fa-solid fa-calendar-days"></i>
                 <span>Lihat Kegiatan</span>
             </a>
-            <a href="{{ route('profil') }}" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white bg-white/15 hover:bg-white hover:text-emerald-900 border border-white/40 backdrop-blur-md shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+            <a href="{{ route('profil') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white bg-white/15 hover:bg-white hover:text-emerald-900 border border-white/40 backdrop-blur-md shadow-lg transition-all duration-200 hover:-translate-y-0.5">
                 <i class="fa-solid fa-circle-info"></i>
-                <span>Profil PKK</span>
+                <span>Tentang PKK</span>
             </a>
         </div>
     </div>
@@ -122,6 +122,7 @@
         @if (count($kegiatan) > 0)
         <!-- Area Carousel Slider dengan Tombol Navigasi Kiri & Kanan di Samping -->
         <div class="relative px-0 sm:px-6 lg:px-8 group/carousel">
+            @if (count($kegiatan) > 4)
             <!-- Tombol Navigasi Kiri (Previous) - Vertikal di Tengah Kartu (Hanya muncul di Tablet & Desktop) -->
             <button type="button"
                 id="btn-slide-left"
@@ -129,6 +130,7 @@
                 class="hidden sm:flex absolute -left-4 sm:-left-6 lg:-left-7 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-gray-200 bg-white hover:bg-emerald-600 text-gray-700 hover:text-white hover:border-emerald-600 active:scale-95 items-center justify-center transition-all duration-200 shadow-lg hover:shadow-xl cursor-pointer">
                 <i class="fa-solid fa-chevron-left text-sm sm:text-base"></i>
             </button>
+            @endif
 
             <!-- Carousel Slider Kartu Kegiatan -->
             <div id="kegiatan-slider"
@@ -186,6 +188,7 @@
                 @endforeach
             </div>
 
+            @if (count($kegiatan) > 4)
             <!-- Tombol Navigasi Kanan (Next) - Vertikal di Tengah Kartu (Hanya muncul di Tablet & Desktop) -->
             <button
                 type="button"
@@ -194,6 +197,7 @@
                 class="hidden sm:flex absolute -right-4 sm:-right-6 lg:-right-7 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-gray-200 bg-white hover:bg-emerald-600 text-gray-700 hover:text-white hover:border-emerald-600 active:scale-95 items-center justify-center transition-all duration-200 shadow-lg hover:shadow-xl cursor-pointer">
                 <i class="fa-solid fa-chevron-right text-sm sm:text-base"></i>
             </button>
+            @endif
         </div>
 
         <!-- Link Mobile untuk Lihat Semua Kegiatan -->
