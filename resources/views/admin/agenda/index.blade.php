@@ -13,13 +13,22 @@
 </div>
 
 {{-- Search --}}
-<div class="bg-[#2F9B45] rounded-2xl shadow-sm border border-emerald-900/20 p-4 mb-4">
-    <div class="relative">
-        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"><i class="fa-solid fa-search"></i></span>
-        <input type="text" id="search-input" placeholder="Cari agenda..." onkeyup="filterRows()"
-            class="w-full pl-9 pr-4 py-2 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white transition-all text-gray-800">
+<form onsubmit="event.preventDefault(); filterRows();" class="bg-[#2F9B45] rounded-2xl shadow-sm border border-emerald-900/20 p-4 mb-4">
+    <div class="relative flex items-center">
+        <span class="absolute left-3 text-gray-400 text-sm pointer-events-none"><i class="fa-solid fa-search"></i></span>
+        <input type="text" id="search-input" placeholder="Cari agenda..."
+            class="w-full pl-9 pr-28 py-2 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white transition-all text-gray-800">
+        <div class="absolute right-1.5 flex items-center gap-1">
+            <button type="button"
+                id="clear-search-btn"
+                title="Hapus pencarian"
+                class="hidden p-1.5 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100 transition-colors text-xs flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <x-admin.btn-search />
+        </div>
     </div>
-</div>
+</form>
 
 {{-- Table --}}
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
@@ -30,7 +39,7 @@
                     <th class="text-left font-semibold text-white px-6 py-3.5 text-xs uppercase tracking-wider w-10">No.</th>
                     <th class="text-left font-semibold text-white px-6 py-3.5 text-xs uppercase tracking-wider">Nama Kegiatan</th>
                     <th class="text-left font-semibold text-white px-4 py-3.5 text-xs uppercase tracking-wider hidden md:table-cell">Hari &amp; Tanggal</th>
-                    <th class="text-left font-semibold text-white px-4 py-3.5 text-xs uppercase tracking-wider hidden lg:table-cell">Lokasi / Tempat</th>
+                    <th class="text-center font-semibold text-white px-4 py-3.5 text-xs uppercase tracking-wider hidden lg:table-cell">Lokasi</th>
                     <th class="text-left font-semibold text-white px-4 py-3.5 text-xs uppercase tracking-wider hidden lg:table-cell">Status</th>
                     <th class="text-center font-semibold text-white px-4 py-3.5 text-xs uppercase tracking-wider">Aksi</th>
                 </tr>
@@ -39,7 +48,7 @@
                 @foreach($agendaList as $index => $agenda)
                 <tr class="hover:bg-gray-200 transition-colors search-row" data-search="{{ strtolower($agenda['judul'] . ' ' . $agenda['lokasi']) }}">
 
-                    <td class="px-6 py-4 text-[#075B3C] text-xs">{{ $index + 1 }}</td>
+                    <td class="nomor font-semibold px-6 py-4 text-[#075B3C] text-xs">{{ $index + 1 }}</td>
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-3">
                             <div class="w-11 h-11 bg-[#2F9B45] rounded-xl flex flex-col items-center justify-center flex-shrink-0">
@@ -55,7 +64,7 @@
 
                     <td class="px-4 py-4 text-[#075B3C] text-xs hidden md:table-cell">{{ $agenda['tanggal'] }}</td>
 
-                    <td class="px-4 py-4 hidden lg:table-cell">
+                    <td class="px-4 py-4 text-center hidden lg:table-cell">
                         <span class="text-xs text-[#075B3C]"><i class="fa-solid fa-location-dot mr-1 text-[#075B3C]"></i>{{ $agenda['lokasi'] }}</span>
                     </td>
 
@@ -92,10 +101,35 @@
 @push('scripts')
 <script>
     function filterRows() {
-        const q = document.getElementById('search-input').value.toLowerCase();
+        const searchInput = document.getElementById('search-input');
+        const q = searchInput ? searchInput.value.toLowerCase().trim() : '';
         document.querySelectorAll('.search-row').forEach(row => {
             row.style.display = row.dataset.search.includes(q) ? '' : 'none';
         });
     }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+
+        if (searchInput && clearSearchBtn) {
+            function toggleClearBtn() {
+                clearSearchBtn.classList.toggle('hidden', searchInput.value.trim().length === 0);
+            }
+
+            searchInput.addEventListener('input', function() {
+                toggleClearBtn();
+                filterRows();
+            });
+
+            clearSearchBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                searchInput.value = '';
+                toggleClearBtn();
+                filterRows();
+                searchInput.focus();
+            });
+        }
+    });
 </script>
 @endpush

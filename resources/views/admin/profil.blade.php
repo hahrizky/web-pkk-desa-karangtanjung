@@ -152,7 +152,7 @@
                     @foreach ($profil['misi'] as $idx => $m)
                     <div class="misi-item bg-[#ECFEF3] border border-gray-200 rounded-xl p-3.5 sm:p-4 space-y-2.5 relative">
                         <div class="flex items-center justify-between">
-                            <span class="misi-badge text-[11px] font-bold text-[#075B3C] bg-emerald-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                            <span class="misi-badge text-[11px] font-bold text-[#075B3C] bg-emerald-200 px-2.5 py-0.5 rounded-sm uppercase tracking-wider">
                                 Misi {{ sprintf('%02d', $loop->iteration) }}
                             </span>
                             <button type="button" onclick="hapusMisi(this)"
