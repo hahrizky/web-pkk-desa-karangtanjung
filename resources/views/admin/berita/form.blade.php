@@ -95,7 +95,7 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-                        Penulis / Pelapor <span class="text-red-500">*</span>
+                        Penulis <span class="text-red-500">*</span>
                     </label>
                     <input type="text" name="penulis" value="{{ old('penulis', $berita['penulis'] ?? 'Sekretariat TP. PKK Karangtanjung') }}"
                         class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#075B3C]/20 focus:border-[#075B3C] transition-all" required>

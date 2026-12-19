@@ -13,12 +13,21 @@
 </div>
 
 {{-- Filter & Search Form --}}
-<form method="GET" action="{{ route('admin.berita.index') }}" class="bg-[#2F9B45] rounded-2xl shadow-sm border border-emerald-900/20 p-4 mb-4">
+<form id="berita-filter-form" method="GET" action="{{ route('admin.berita.index') }}" class="bg-[#2F9B45] rounded-2xl shadow-sm border border-emerald-900/20 p-4 mb-4">
     <div class="flex flex-col sm:flex-row gap-3">
-        <div class="relative flex-1">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"><i class="fa-solid fa-search"></i></span>
-            <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul berita..."
-                   class="w-full pl-9 pr-4 py-2 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white transition-all text-gray-800">
+        <div class="relative flex-1 flex items-center">
+            <span class="absolute left-3 text-gray-400 text-sm pointer-events-none"><i class="fa-solid fa-search"></i></span>
+            <input type="text" id="search-input" name="q" value="{{ request('q') }}" placeholder="Cari judul berita..."
+                   class="w-full pl-9 pr-28 py-2 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white transition-all text-gray-800">
+            <div class="absolute right-1.5 flex items-center gap-1">
+                <button type="button"
+                    id="clear-search-btn"
+                    title="Hapus pencarian"
+                    class="{{ request('q') ? '' : 'hidden' }} p-1.5 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100 transition-colors text-xs flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <x-admin.btn-search />
+            </div>
         </div>
         <select name="kategori" onchange="this.form.submit()"
                 class="bg-white border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-3 focus:ring-white/40 focus:border-white cursor-pointer">
@@ -52,7 +61,7 @@
                 <tbody class="divide-y divide-[#075B3C]" id="table-body">
                     @foreach($beritaList as $index => $berita)
                         <tr class="hover:bg-gray-200 transition-colors table-row">
-                            <td class="px-6 py-4 text-[#075B3C] text-xs font-semibold">{{ $beritaList->firstItem() + $index }}</td>
+                            <td class="nomor px-6 py-4 text-[#075B3C] text-xs font-semibold">{{ $beritaList->firstItem() + $index }}</td>
                             
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-3">
@@ -153,4 +162,36 @@
         @endif
     </div>
 @endsection
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        const filterForm = document.getElementById('berita-filter-form');
+
+        if (searchInput && clearSearchBtn && filterForm) {
+            function toggleClearBtn() {
+                clearSearchBtn.classList.toggle('hidden', searchInput.value.trim().length === 0);
+            }
+
+            searchInput.addEventListener('input', toggleClearBtn);
+
+            clearSearchBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const currentQuery = new URLSearchParams(window.location.search).get('q');
+                const hadQueryParam = currentQuery !== null && currentQuery !== '';
+                searchInput.value = '';
+                toggleClearBtn();
+
+                if (hadQueryParam) {
+                    filterForm.submit();
+                } else {
+                    searchInput.focus();
+                }
+            });
+        }
+    });
+</script>
+@endpush
 
